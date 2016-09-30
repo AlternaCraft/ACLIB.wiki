@@ -1,8 +1,8 @@
-###### Setting up
-
-[[Home]]
-
-How to use:
-* [[First at all, register your plugin.]]
-* [[Configuration file]]
-* [[Translations]]
+First at all, register your plugin.
+```JAVA
+PluginBase.INSTANCE.init(<Your plugin instance>);
+```
+Or, if you are going to use the default config file use this:
+```JAVA
+PluginBase.INSTANCE.init(<Your plugin instance>, <Config loader>);
+```
