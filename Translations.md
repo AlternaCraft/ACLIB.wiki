@@ -26,13 +26,15 @@ public enum Messages1 implements LangInterface {
 
     @Override
     public String getText(Langs lang) {
-        return StringsUtils.translateColors(getDefaultText(lang)); // Get the messages translated
+        // Get the messages translated
+        return StringsUtils.translateColors(getDefaultText(lang));
     }
 
     @Override
     public String getDefaultText(Langs lang) {
         String value = (this.locales.get(lang) == null)
-                ? this.locales.get(PluginBase.INSTANCE.getMainLanguage()) : this.locales.get(lang); 
+                ? this.locales.get(PluginBase.INSTANCE.getMainLanguage()) 
+                : this.locales.get(lang); 
 
         String v = LangManager.getValueFromFile(lang, this);
 
@@ -49,7 +51,7 @@ LangManager.setKeys(Langs.ES, Langs.EN, Langs.DE);
 LangManager.saveMessages(Messages1.class);
 // Even you can select a custom path to save it by using...
 LangManager.saveMessages("path", Messages1.class);
-// By default it will created at <plugin_folder>/langs/ [Check out to "LANG_DIRECTORY" constant]
+// By default it will created at <plugin_folder>/langs/
 
 // Load the messages
 LangManager.loadMessages();
