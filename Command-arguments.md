@@ -1,12 +1,12 @@
 You have to create the argument classes implementing ArgumentExecutor. For example something like this...
 ```JAVA
-    public class InfoCommand implements ArgumentExecutor {
-        @Override
-        public boolean execute(CommandSender cs, String[] args) {
-            cs.sendMessage("Hello there!");
-            return true;
-        }
+public class InfoCommand implements ArgumentExecutor {
+    @Override
+    public boolean execute(CommandSender cs, String[] args) {
+        cs.sendMessage("Hello there!");
+        return true;
     }
+}
 ```
 When you have all the argument classes created, you have to create another class, which implements ArgumentsInterface, to define some properties. For the previous example it would be something like this:
 ```JAVA
@@ -22,7 +22,7 @@ public enum Arguments implements ArgumentsInterface {
     private final Enum info;
     private final ArgumentExecutor instance;
 
-    Arguments(String argument, String usage, Enum description, ArgumentExecutor instance) {
+    Arguments(String argument, String usage, Enum description, ArgumentExecutor i) {
         this.arg = argument;
         this.usage = usage;
         this.info = description;
