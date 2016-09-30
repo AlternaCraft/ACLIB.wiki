@@ -26,7 +26,7 @@ public enum Arguments implements ArgumentsInterface {
         this.arg = argument;
         this.usage = usage;
         this.info = description;
-        this.instance = instance;
+        this.instance = i;
     }
 
     @Override
