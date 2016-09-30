@@ -1,3 +1,3 @@
-Check out to this example:
+**In development...** 
 
-**In development...** (https://github.com/AlternaCraft/ACLIBExample)
+https://github.com/AlternaCraft/ACLIBExample)
