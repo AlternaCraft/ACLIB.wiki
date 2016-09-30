@@ -1,6 +1,6 @@
 ###### Setting up
 
-[[Home]]
+[[Main]]
 
 How to use:
 * [[Register your plugin]]
