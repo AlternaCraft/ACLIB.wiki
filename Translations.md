@@ -63,3 +63,12 @@ It will create three files into langs folder. For example, english messages woul
 # ######################################
 MESSAGE: '&eThis is a message'
 ```
+
+Finally, you have to do this for getting the appropriate message.
+```JAVA
+// Get the appropriate message by passing the player locale
+String translatedMessage = Messages1.MESSAGE.getText(Localizer.getLocale(player));
+
+// And that's all, you got the message in the player's language.
+player.sendMessage(translatedMessage);
+```
