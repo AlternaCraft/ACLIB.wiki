@@ -1,3 +1,42 @@
+### Add the repositories...
+```XML
+<repositories>
+
+(...)
+
+    <repository>
+        <id>aclib-releases</id>
+        <url>http://dl.bintray.com/alternacraft/maven/</url>
+    </repository>
+    <repository>
+        <id>aclib-snapshots</id>
+        <url>http://oss.jfrog.org/oss-snapshot-local/</url>
+    </repository>
+
+(...)
+
+</repositories>
+```
+
+### and the dependency.
+```XML
+<dependencies>
+
+(...)
+
+    <dependency>
+        <groupId>com.alternacraft</groupId>
+        <artifactId>aclib</artifactId>    
+        <version>LATEST</version>      
+        <scope>compile</scope>
+    </dependency>
+
+(...)
+
+</dependencies>
+```
+
+### Finally, you have to add the shade plugin.
 ```XML
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
