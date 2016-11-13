@@ -9,7 +9,7 @@ How to use:
 * [[Register your plugin]]
 * [[Configuration file]]
 * [[Translations]]
-* [[Command arguments]]
+* [[SubCommands]]
 * [[Listeners]]
 * [[Hookers]]
 * [[Exceptions]]
