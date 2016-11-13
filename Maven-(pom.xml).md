@@ -1,4 +1,4 @@
-### Add the repositories...
+Add the repositories...
 ```XML
 <repositories>
 
@@ -18,7 +18,7 @@
 </repositories>
 ```
 
-### and the dependency.
+and the dependency.
 ```XML
 <dependencies>
 
@@ -36,7 +36,7 @@
 </dependencies>
 ```
 
-### Finally, you have to add the shade plugin.
+Finally, you have to add the shade plugin.
 ```XML
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
