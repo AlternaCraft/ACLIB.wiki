@@ -1,3 +1,6 @@
+## Setup the library
+
+You just need to init the library by passing a plugin instance.
 ```JAVA
 PluginBase.INSTANCE.init(<Your plugin instance>);
 ```
