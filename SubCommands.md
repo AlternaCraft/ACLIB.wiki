@@ -1,4 +1,4 @@
-You have to create the argument classes implementing ArgumentExecutor. For example something like this...
+You have to create the subcommands classes implementing SubCommandExecutor. For example, create something like this...
 ```JAVA
 public class InfoCommand implements SubCommandExecutor {
     @Override
@@ -8,7 +8,7 @@ public class InfoCommand implements SubCommandExecutor {
     }
 }
 ```
-When you have all the argument classes created, you have to create another class, which implements ArgumentsInterface, to define some properties. For the previous example it would be something like this:
+When you have all the subcommands classes created, you have to create another class, which implements SubCommandsInterface, to simplify the subcommands management. For the previous example, create something like this:
 ```JAVA
 public enum Arguments implements SubCommandsInterface {
     INFO(
@@ -51,10 +51,10 @@ public enum Arguments implements SubCommandsInterface {
 }
 ```
 
-And that's all. You just have to register the arguments into your main:
+And that's all. You just have to register the subcommands (For example, in the main class):
 ```JAVA
-// First, register the main command
-SubCommandsRegisterer mainCommand = new SubCommandsRegisterer("myplugin", "myp");
-// And now it will register all the arguments that you have created.
-mainCommand.register(Arguments.class);
+// First, register the command...
+SubCommandsRegisterer command = new SubCommandsRegisterer("mainCommand", "mc");
+// and finally, it will register all the subcommands that you have created.
+command.register(Arguments.class);
 ```
