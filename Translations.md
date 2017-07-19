@@ -32,13 +32,13 @@ public enum Messages1 implements LangInterface {
 
     @Override
     public String getDefaultText(Langs lang) {
-        String value = (this.locales.get(lang) == null)
-                ? this.locales.get(PluginBase.INSTANCE.getMainLanguage()) 
-                : this.locales.get(lang); 
-
-        String v = LangManager.getValueFromFile(lang, this);
-
-        return (v == null) ? value : v;
+        String result = this.locales.get(lang);
+        if (result == null) {
+            result = LangManager.getValueFromFile(lang, this);
+        }
+        return (result == null) ? this.locales.get(
+                PluginBase.INSTANCE.getMainLanguage()
+        ) : result;
     }
 }
 ```
