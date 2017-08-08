@@ -16,7 +16,7 @@ public enum Arguments implements SubCommandsInterface {
             "myplugin info", // command usage
             "Just to say hello.", // A bit useless, I know"
             new InfoCommand() // Argument instance,
-            (pl, args) -> pl.getName().equalsIgnoreCase("tester") // Java 8 - Lambda expressions
+            (pl, args) -> pl.getName().equalsIgnoreCase("tester") // Custom condition
     ),
     INFO2(
             "info2", // argument
