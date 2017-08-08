@@ -15,18 +15,31 @@ public enum Arguments implements SubCommandsInterface {
             "info", // argument
             "myplugin info", // command usage
             "Just to say hello.", // A bit useless, I know"
-            new InfoCommand() // Argument instance
+            new InfoCommand() // Argument instance,
+            (pl, args) -> pl.getName().equalsIgnoreCase("tester") // Java 8 - Lambda expressions
     ),
+    INFO2(
+            "info2", // argument
+            "myplugin info2", // command usage
+            "Just to say hello 2.", // A bit useless, I know"
+            new InfoCommand() // Argument instance
+    );
     
     private final String arg, usage;
     private final Enum info;
     private final SubCommandExecutor instance;
+    private final CustomCondition condition;
 
-    Arguments(String argument, String usage, Enum description, SubCommandExecutor i) {
+    Arguments(String argument, String usage, Enum desc, SubCommandExecutor instance) {
+        this(argument, usage, desc, instance, null);
+    }
+
+    Arguments(String argument, String usage, Enum description, SubCommandExecutor i, CustomCondition condition) {
         this.arg = argument;
         this.usage = usage;
         this.info = description;
         this.instance = i;
+        this.condition = condition;
     }
 
     @Override
@@ -48,6 +61,11 @@ public enum Arguments implements SubCommandsInterface {
     public SubCommandExecutor getInstance() {
         return instance;
     }    
+
+    @Override
+    public CustomCondition getCustomCondition() {
+        return condition;
+    }
 }
 ```
 
