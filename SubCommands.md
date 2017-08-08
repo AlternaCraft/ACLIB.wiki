@@ -28,7 +28,7 @@ public enum Arguments implements SubCommandsInterface {
     private final String arg, usage;
     private final Enum info;
     private final SubCommandExecutor instance;
-    private final CustomCondition condition;
+    private final Condition condition;
 
     Arguments(String argument, String usage, Enum desc, SubCommandExecutor instance) {
         this(argument, usage, desc, instance, null);
