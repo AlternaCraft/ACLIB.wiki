@@ -17,7 +17,7 @@ public enum Arguments implements SubCommandsInterface {
             "Just to say hello.", // A bit useless, I know"
             new InfoCommand() // Argument instance,
             (pl, args) -> pl.getName().equalsIgnoreCase("tester") // Custom condition,
-            "i"
+            "i" // Aliases
     ),
     INFO2(
             "info2", // argument
