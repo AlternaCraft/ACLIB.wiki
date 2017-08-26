@@ -29,21 +29,31 @@ public enum Arguments implements SubCommandsInterface {
     private final Enum info;
     private final SubCommandExecutor instance;
     private final Condition condition;
+    private final String[] aliases;
 
     Arguments(String argument, String usage, Enum desc, SubCommandExecutor instance) {
-        this(argument, usage, desc, instance, null);
+        this(argument, usage, desc, instance, null, new String[0]);
     }
 
-    Arguments(String argument, String usage, Enum description, SubCommandExecutor i, CustomCondition condition) {
+    Arguments(String argument, String usage, Enum desc, SubCommandExecutor instance, String... aliases) {
+        this(argument, usage, desc, instance, null, aliases);
+    }
+
+    Arguments(String argument, String usage, Enum desc, SubCommandExecutor instance, Condition condition) {
+        this(argument, usage, desc, instance, condition, new String[0]);
+    }
+
+    Arguments(String argument, String usage, Enum description, SubCommandExecutor i, Condition condition, String... aliases) {
         this.arg = argument;
         this.usage = usage;
         this.info = description;
         this.instance = i;
         this.condition = condition;
+        this.aliases = aliases;
     }
 
     @Override
-    public String getArgument() {
+    public String getSubCommand() {
         return arg;
     }
 
@@ -65,6 +75,11 @@ public enum Arguments implements SubCommandsInterface {
     @Override
     public CustomCondition getCustomCondition() {
         return condition;
+    }
+
+    @Override
+    public String[] getAliases() {
+        return aliases;
     }
 }
 ```
