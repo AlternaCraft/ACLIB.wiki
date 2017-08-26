@@ -36,15 +36,18 @@ public enum Arguments implements SubCommandsInterface {
         this(argument, usage, desc, instance, null, new String[0]);
     }
 
-    Arguments(String argument, String usage, Enum desc, SubCommandExecutor instance, String... aliases) {
+    Arguments(String argument, String usage, Enum desc, SubCommandExecutor instance, 
+            String... aliases) {
         this(argument, usage, desc, instance, null, aliases);
     }
 
-    Arguments(String argument, String usage, Enum desc, SubCommandExecutor instance, Condition condition) {
+    Arguments(String argument, String usage, Enum desc, SubCommandExecutor instance, 
+            Condition condition) {
         this(argument, usage, desc, instance, condition, new String[0]);
     }
 
-    Arguments(String argument, String usage, Enum description, SubCommandExecutor i, Condition condition, String... aliases) {
+    Arguments(String argument, String usage, Enum description, SubCommandExecutor i, 
+            Condition condition, String... aliases) {
         this.arg = argument;
         this.usage = usage;
         this.info = description;
